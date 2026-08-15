@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Lattice is an algorithmic trading command center for monitoring strategies, risk, and simulated execution."
+    />
+    <meta name="theme-color" content="#0b0e0d" />
+    <title>Lattice — Algorithmic Trading Desk</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to dashboard</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="brand-block">
+          <a class="brand" href="#overview" aria-label="Lattice home">
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M5 5h10v10H5zM21 5h10v10H21zM5 21h10v10H5z" />
+              <path class="brand-accent" d="M21 21h10v10H21z" />
+            </svg>
+            <span>Lattice</span>
+          </a>
+          <button class="icon-button sidebar-close" id="sidebar-close" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+
+        <nav class="primary-nav">
+          <p class="nav-label">Workspace</p>
+          <a class="nav-item active" href="#overview" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm10 7h6V11h-6v9ZM4 20h6v-3H4v3Zm10-13h6V4h-6v3Z" /></svg>
+            Overview
+          </a>
+          <a class="nav-item" href="#strategies">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V8m6 10V4m5 14v-7m5 7V6" /></svg>
+            Strategies
+            <span class="nav-count">03</span>
+          </a>
+          <a class="nav-item" href="#execution">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 5-5 4 4 7-8M15 7h5v5" /></svg>
+            Execution
+          </a>
+          <a class="nav-item" href="#risk">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5c0 4.8 3.2 8.6 7.5 10 4.3-1.4 7.5-5.2 7.5-10V6L12 3Z" /></svg>
+            Risk controls
+          </a>
+          <a class="nav-item" href="#activity">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" /></svg>
+            Activity log
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="environment-card">
+            <span class="status-dot"></span>
+            <div>
+              <strong>Paper environment</strong>
+              <span>Simulated market data</span>
+            </div>
+          </div>
+          <button class="nav-item button-reset" id="settings-button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a8 8 0 0 0-1.8-1L14.4 3h-4L10 6.1a8 8 0 0 0-1.8 1l-2.4-1-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a8 8 0 0 0 1.8 1l.4 3.1h4l.4-3.1a8 8 0 0 0 1.8-1l2.4 1 2-3.4-2-1.5a7 7 0 0 0 .1-1Z" /></svg>
+            Settings
+          </button>
+          <div class="operator">
+            <div class="operator-avatar" aria-hidden="true">AK</div>
+            <div>
+              <strong>Alex Kim</strong>
+              <span>Portfolio operator</span>
+            </div>
+            <button class="icon-button compact" aria-label="Open account menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+      <main class="main" id="main-content">
+        <header class="topbar">
+          <div class="topbar-title">
+            <button class="icon-button menu-button" id="menu-button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </button>
+            <div>
+              <p class="kicker">Saturday, August 15</p>
+              <h1>Good evening, Alex.</h1>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <div class="market-state"><span></span> US market closed</div>
+            <button class="icon-button notification-button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7ZM10 20h4" /></svg>
+              <span class="notification-dot"></span>
+            </button>
+            <button class="button button-primary" id="new-strategy-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              New strategy
+            </button>
+          </div>
+        </header>
+
+        <section class="metric-strip" aria-label="Portfolio summary">
+          <article class="metric-card portfolio-metric">
+            <div class="metric-heading"><span>Portfolio value</span><span class="live-pill">Live sim</span></div>
+            <div class="metric-main"><strong id="portfolio-value">$248,391.42</strong><span class="delta positive" id="portfolio-delta">+1.82%</span></div>
+            <p><span id="portfolio-change">+$4,441.08</span> today</p>
+            <canvas class="sparkline" id="portfolio-sparkline" aria-label="Portfolio value trend"></canvas>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span>Day P&amp;L</span><button class="info-button" aria-label="Day profit and loss information">i</button></div>
+            <div class="metric-main"><strong class="positive" id="day-pnl">+$4,441.08</strong></div>
+            <p>Across 18 filled orders</p>
+            <div class="mini-comparison"><span style="--width: 72%"></span><small>72% of daily target</small></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span>Buying power</span><button class="info-button" aria-label="Buying power information">i</button></div>
+            <div class="metric-main"><strong>$86,204.17</strong></div>
+            <p>34.7% capital available</p>
+            <div class="mini-comparison neutral"><span style="--width: 35%"></span><small>$162,187.25 allocated</small></div>
+          </article>
+          <article class="metric-card risk-metric">
+            <div class="metric-heading"><span>Risk exposure</span><span class="risk-grade">Low</span></div>
+            <div class="metric-main"><strong>18.4%</strong></div>
+            <p>Within portfolio guardrails</p>
+            <div class="risk-scale" aria-label="Risk exposure low">
+              <span></span><span></span><span></span><span></span><span></span>
+              <i style="--position: 18.4%"></i>
+            </div>
+          </article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel chart-panel" id="overview">
+            <div class="panel-header chart-header">
+              <div>
+                <p class="panel-label">Performance</p>
+                <div class="symbol-heading">
+                  <h2 id="chart-symbol">Portfolio equity</h2>
+                  <span class="positive" id="chart-change">+12.64%</span>
+                </div>
+              </div>
+              <div class="range-controls" role="group" aria-label="Chart time range">
+                <button data-range="1D">1D</button>
+                <button data-range="1W">1W</button>
+                <button class="active" data-range="1M">1M</button>
+                <button data-range="3M">3M</button>
+                <button data-range="1Y">1Y</button>
+              </div>
+            </div>
+            <div class="chart-stats">
+              <div><span>Net return</span><strong id="net-return">+$27,812.54</strong></div>
+              <div><span>Benchmark</span><strong id="benchmark-return">+6.18%</strong></div>
+              <div><span>Sharpe ratio</span><strong id="sharpe-ratio">1.84</strong></div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="performance-chart" aria-label="Portfolio performance chart"></canvas>
+              <div class="chart-tooltip" id="chart-tooltip" role="status" aria-hidden="true"></div>
+            </div>
+            <div class="chart-legend"><span class="portfolio-key">Portfolio</span><span class="benchmark-key">S&amp;P 500</span></div>
+          </section>
+
+          <section class="panel watchlist-panel" aria-labelledby="watchlist-title">
+            <div class="panel-header">
+              <div><p class="panel-label">Markets</p><h2 id="watchlist-title">Watchlist</h2></div>
+              <button class="icon-button compact" id="add-symbol-button" aria-label="Add symbol">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              </button>
+            </div>
+            <div class="watchlist-head"><span>Asset</span><span>Price</span><span>Today</span></div>
+            <div class="watchlist" id="watchlist">
+              <button class="watch-row active" data-symbol="SPY" data-name="S&amp;P 500 ETF">
+                <span class="asset"><b>SPY</b><small>S&amp;P 500 ETF</small></span><span class="price">$642.61</span><span class="positive">+0.38%</span>
+              </button>
+              <button class="watch-row" data-symbol="QQQ" data-name="Nasdaq 100 ETF">
+                <span class="asset"><b>QQQ</b><small>Nasdaq 100 ETF</small></span><span class="price">$572.18</span><span class="positive">+0.61%</span>
+              </button>
+              <button class="watch-row" data-symbol="NVDA" data-name="NVIDIA Corp.">
+                <span class="asset"><b>NVDA</b><small>NVIDIA Corp.</small></span><span class="price">$182.49</span><span class="positive">+1.24%</span>
+              </button>
+              <button class="watch-row" data-symbol="BTC" data-name="Bitcoin / USD">
+                <span class="asset"><b>BTC</b><small>Bitcoin / USD</small></span><span class="price">$118,842</span><span class="negative">−0.73%</span>
+              </button>
+              <button class="watch-row" data-symbol="GLD" data-name="Gold Trust">
+                <span class="asset"><b>GLD</b><small>Gold Trust</small></span><span class="price">$308.14</span><span class="negative">−0.16%</span>
+              </button>
+            </div>
+            <button class="text-button" id="view-markets-button">View all markets <span>→</span></button>
+          </section>
+
+          <section class="panel strategies-panel" id="strategies" aria-labelledby="strategies-title">
+            <div class="panel-header">
+              <div><p class="panel-label">Automation</p><h2 id="strategies-title">Active strategies</h2></div>
+              <button class="text-button compact-text" id="manage-strategies-button">Manage all <span>→</span></button>
+            </div>
+            <div class="strategy-table-wrap">
+              <table>
+                <thead><tr><th>Strategy</th><th>Status</th><th>Capital</th><th>Today</th><th>Win rate</th><th>Action</th></tr></thead>
+                <tbody id="strategy-table-body">
+                  <tr>
+                    <td><span class="strategy-name"><i class="strategy-mark green"></i><span><b>Adaptive Momentum</b><small>US equities · 15 min</small></span></span></td>
+                    <td><span class="status-badge running"><i></i>Running</span></td><td>$84,200</td><td class="positive">+$1,842.17</td><td>68.4%</td>
+                    <td><button class="strategy-toggle" data-state="running" aria-label="Pause Adaptive Momentum"><span></span></button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="strategy-name"><i class="strategy-mark amber"></i><span><b>Mean Reversion</b><small>Large cap · 5 min</small></span></span></td>
+                    <td><span class="status-badge running"><i></i>Running</span></td><td>$52,500</td><td class="positive">+$624.08</td><td>61.7%</td>
+                    <td><button class="strategy-toggle" data-state="running" aria-label="Pause Mean Reversion"><span></span></button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="strategy-name"><i class="strategy-mark blue"></i><span><b>Volatility Breakout</b><small>Index futures · 30 min</small></span></span></td>
+                    <td><span class="status-badge paused"><i></i>Paused</span></td><td>$25,487</td><td class="negative">−$184.62</td><td>54.1%</td>
+                    <td><button class="strategy-toggle" data-state="paused" aria-label="Start Volatility Breakout"><span></span></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel order-panel" id="execution" aria-labelledby="order-title">
+            <div class="panel-header">
+              <div><p class="panel-label">Execution</p><h2 id="order-title">Quick order</h2></div>
+              <span class="paper-tag">Paper</span>
+            </div>
+            <form id="order-form" novalidate>
+              <div class="side-switch" role="group" aria-label="Order side">
+                <button class="active" type="button" data-side="Buy">Buy</button>
+                <button type="button" data-side="Sell">Sell</button>
+              </div>
+              <label>Symbol<input id="order-symbol" name="symbol" value="SPY" maxlength="8" autocomplete="off" required /></label>
+              <div class="form-row">
+                <label>Quantity<input id="order-quantity" name="quantity" type="number" min="1" value="10" required /></label>
+                <label>Order type<select id="order-type" name="type"><option>Market</option><option>Limit</option><option>Stop</option></select></label>
+              </div>
+              <div class="order-estimate"><span>Estimated value</span><strong id="order-estimate">$6,426.10</strong></div>
+              <p class="form-error" id="order-error" role="alert"></p>
+              <button class="button button-primary button-full" type="submit">Review paper order</button>
+            </form>
+          </section>
+
+          <section class="panel risk-panel" id="risk" aria-labelledby="risk-title">
+            <div class="panel-header">
+              <div><p class="panel-label">Guardrails</p><h2 id="risk-title">Risk limits</h2></div>
+              <span class="saved-state" id="risk-saved">Saved</span>
+            </div>
+            <label class="risk-control">
+              <span><b>Maximum position size</b><output id="position-output">12%</output></span>
+              <input id="position-risk" type="range" min="2" max="25" value="12" />
+            </label>
+            <label class="risk-control">
+              <span><b>Daily loss circuit breaker</b><output id="loss-output">4%</output></span>
+              <input id="loss-risk" type="range" min="1" max="10" value="4" />
+            </label>
+            <div class="guardrail-row"><span><i class="check-icon">✓</i>Stop trading after limit</span><button class="switch active" id="circuit-switch" aria-label="Disable circuit breaker"><span></span></button></div>
+          </section>
+
+          <section class="panel activity-panel" id="activity" aria-labelledby="activity-title">
+            <div class="panel-header">
+              <div><p class="panel-label">Audit trail</p><h2 id="activity-title">Recent activity</h2></div>
+              <button class="icon-button compact" id="clear-activity-button" aria-label="Clear activity">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5M14 11v5" /></svg>
+              </button>
+            </div>
+            <div class="activity-list" id="activity-list">
+              <div class="activity-item"><span class="activity-icon fill"><svg viewBox="0 0 24 24"><path d="m7 12 3 3 7-7" /></svg></span><div><b>Order filled · NVDA</b><p>Bought 24 shares at $182.31</p></div><time>14:42</time></div>
+              <div class="activity-item"><span class="activity-icon strategy"><svg viewBox="0 0 24 24"><path d="M5 16 10 11l3 3 6-7" /></svg></span><div><b>Signal generated</b><p>Adaptive Momentum entered QQQ</p></div><time>14:31</time></div>
+              <div class="activity-item"><span class="activity-icon risk"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6l-7-3Z" /></svg></span><div><b>Risk check passed</b><p>Portfolio exposure remains below 20%</p></div><time>13:58</time></div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="app-footer"><span>Data is simulated for demonstration and is not financial advice.</span><span>Engine latency <b>24ms</b></span></footer>
+      </main>
+    </div>
+
+    <dialog class="modal" id="strategy-modal" aria-labelledby="strategy-modal-title">
+      <form method="dialog" class="modal-card" id="strategy-form" novalidate>
+        <div class="modal-header">
+          <div><p class="panel-label">Strategy builder</p><h2 id="strategy-modal-title">Create a paper strategy</h2></div>
+          <button class="icon-button" id="strategy-modal-close" type="button" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </div>
+        <p class="modal-intro">Configure a simulated strategy. It begins paused so you can review risk before activation.</p>
+        <label>Strategy name<input id="strategy-name" name="strategyName" placeholder="e.g. Opening Range Drift" required maxlength="42" /></label>
+        <div class="form-row">
+          <label>Market<select id="strategy-market"><option>US equities</option><option>Index futures</option><option>Crypto</option><option>FX majors</option></select></label>
+          <label>Timeframe<select id="strategy-timeframe"><option>5 min</option><option selected>15 min</option><option>30 min</option><option>1 hour</option></select></label>
+        </div>
+        <label>Capital allocation<input id="strategy-capital" type="number" min="1000" max="100000" step="500" value="10000" required /></label>
+        <p class="form-error" id="strategy-error" role="alert"></p>
+        <div class="modal-actions"><button class="button button-secondary" id="cancel-strategy-button" type="button">Cancel</button><button class="button button-primary" id="create-strategy-button" type="submit">Create strategy</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="order-modal" aria-labelledby="order-modal-title">
+      <div class="modal-card order-review">
+        <div class="modal-header"><div><p class="panel-label">Final check</p><h2 id="order-modal-title">Review paper order</h2></div><button class="icon-button" id="order-modal-close" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
+        <div class="review-ticket" id="review-ticket"></div>
+        <p class="modal-intro">This order uses simulated funds and does not reach a brokerage account.</p>
+        <div class="modal-actions"><button class="button button-secondary" id="cancel-order-button">Cancel</button><button class="button button-primary" id="confirm-order-button">Place paper order</button></div>
+      </div>
+    </dialog>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
